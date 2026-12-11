@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>macapaca — Graphic design</title>
+<meta name="claude:search" content="Portafolio de diseño gráfico de una estudiante: portada con el logotipo macapaca, lista tipográfica de proyectos con galerías, un laboratorio en negro con piezas animadas y una página sobre mí con fotos. Blanco, negro y verde lima, tipografía sans grande con monoespaciada pequeña. Parecido a un portfolio de Readymag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, editorial y juguetón, como el Readymag original.
+   IDEA: un portafolio impreso: índice tipográfico enorme + pliegos de proyecto.
+   PICTURE: los trabajos de Macarena, a sangre, y el Lab como pared negra viva.
+   COLOUR and TYPE: blanco, negro y verde lima #b6ff00; Inter 800 + Courier Prime.
+   LAYOUT: cabecera fija, vistas por #hash, texto a la izquierda y galería a la derecha. */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--soft:#f6f6f6;--lime:#b6ff00;--grey:#b3b3b3;
+  --sans:"Inter",system-ui,sans-serif;--mono:"Courier Prime","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* cabecera */
+.top{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px max(4vw,16px);background:var(--soft);transition:background .3s}
+.logo{font:800 15px/1 var(--sans);letter-spacing:-.04em;text-decoration:none;padding:10px 0}
+.nav{display:flex;gap:clamp(18px,6vw,80px);flex-wrap:wrap}
+.nav a{font:14px var(--mono);text-decoration:none;padding:10px 2px}
+.nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+body.dark .top{background:var(--lime)}
+body.dark{background:#000;color:#fff}
+body.dark .top{color:#000}
+
+.view{display:none;min-height:calc(100vh - 140px)}
+.view.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}.slides img{transition:none!important}}
+
+.foot{text-align:center;font:12px var(--sans);padding:40px 16px 48px}
+body.dark .foot{color:#fff}
+
+/* inicio */
+.hero{display:grid;place-items:center;min-height:calc(100vh - 180px);padding:24px}
+.hero h1{margin:0;font:400 clamp(64px,8.8vw,160px)/.9 var(--sans);letter-spacing:-.054em;position:relative;padding-bottom:.32em}
+.hero h1 span{position:absolute;left:.02em;top:75%;background:var(--lime);font:400 .245em/1.15 var(--mono);
+  letter-spacing:0;padding:.02em 1em .02em .05em;white-space:nowrap}
+
+/* índice de proyectos */
+.list{list-style:none;margin:0;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.list a{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.4em;text-decoration:none;padding:.02em 0}
+.list b{font:700 clamp(28px,4.4vw,58px)/1.02 var(--sans);letter-spacing:-.02em;text-transform:uppercase;transition:color .2s}
+.list small{font:13px var(--mono)}
+.list a:hover b,.list a:focus-visible b{color:var(--lime)}
+.logo:hover{color:var(--lime)}body.dark .logo:hover{color:#fff}
+
+/* proyecto */
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);
+  padding:clamp(24px,4vw,56px) max(4vw,16px) 0;align-items:start}
+.info{position:sticky;top:24px}
+.info h2{margin:0;font:800 clamp(36px,4.6vw,64px)/1 var(--sans);letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+.info .kind{font:14px var(--mono);margin:.6em 0 1.6em}
+.info p{font:15px/1.45 var(--mono);max-width:46ch;margin:0 0 1em}
+.info .credit{color:#555}
+.pn{display:flex;gap:10px;margin-top:28px}
+.pn button{border:1px solid var(--ink);border-radius:99px;padding:10px 18px;font:14px var(--mono);min-height:44px}
+.pn button:hover{background:var(--lime)}
+.gal{columns:2 260px;column-gap:14px}
+.gal figure{margin:0 0 14px;break-inside:avoid;cursor:zoom-in;background:var(--soft)}
+.gal img{width:100%;height:auto}
+.gal .wide{column-span:all}
+.vm{position:relative;display:block;margin:0 0 14px;break-inside:avoid;background:#000;text-decoration:none}
+.vm img{width:100%;opacity:.85}
+.vm span{position:absolute;inset:auto 14px 14px auto;background:var(--lime);color:#000;font:14px var(--mono);padding:8px 14px;border-radius:99px}
+.vm iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+@media(max-width:760px){.proj{grid-template-columns:1fr}.info{position:static}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;padding:56px 12px}
+.lb.on{display:flex}
+.lb img{max-height:100%;max-width:100%;object-fit:contain}
+.lb button{position:absolute;color:#fff;font:15px var(--mono);padding:12px 16px;min-width:44px;min-height:44px}
+.lb .x{top:6px;right:8px}.lb .l{left:4px;top:50%}.lb .r{right:4px;top:50%}
+.lb .n{position:absolute;bottom:14px;color:#fff;font:13px var(--mono)}
+
+/* lab */
+.lab{padding:clamp(24px,4vw,56px) max(4vw,16px);display:grid;gap:14px;
+  grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"vin ces plo esf let" "vin jub mar wel wel";align-items:start}
+.lab .t{border-radius:14px;overflow:hidden;background:#111;position:relative}
+.lab video,.lab .slides img{width:100%;height:100%;object-fit:cover}
+.lab .t:not(.vin){aspect-ratio:4/5}
+.vin{grid-area:vin;align-self:center;aspect-ratio:4/3}.ces{grid-area:ces}.plo{grid-area:plo}.esf{grid-area:esf;margin-top:40%}
+.let{grid-area:let;margin-top:40%}.jub{grid-area:jub}.mar{grid-area:mar}
+.wel{grid-area:wel;font:800 clamp(30px,3.6vw,52px)/1 var(--sans);margin:0;align-self:start;padding-top:clamp(0px,9vw,140px)}
+.wel em{color:var(--lime);font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.slides img.on{opacity:1}
+.lab .t figcaption{position:absolute;left:10px;bottom:10px;background:var(--lime);color:#000;font:12px var(--mono);padding:4px 8px;
+  border-radius:4px;opacity:0;transition:opacity .2s}
+.lab .t:hover figcaption,.lab .t:focus-within figcaption{opacity:1}
+@media(max-width:900px){.lab{grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:"vin vin" "ces plo" "jub mar" "esf let" "wel wel"}.esf,.let{margin-top:0}.wel{padding-top:10px}}
+
+/* sobre mí: como en el original, las fotos caen desde arriba al hacer scroll y quedan colgando sobre el nombre */
+.about{position:relative;overflow:clip;padding:4vw 3.8vw 0}
+.about h2{margin:0;font:700 4.7vw/1 var(--sans);letter-spacing:-.025em;position:relative;z-index:1}
+.pile{position:absolute;left:0;top:4vw;width:100%;height:0;z-index:2;transform:translateY(calc((var(--p,1) - 1) * 36vw));transition:transform .5s ease-out}
+.pile img{position:absolute;width:13.3vw;height:17vw;object-fit:cover;border-radius:1vw}
+.role{text-align:right;font:700 4.4vw/1.02 var(--sans);letter-spacing:-.02em;margin:9.5vw 0 0}
+.role span{display:block;color:var(--grey)}
+.bio{max-width:41vw;margin:12vw 0 0;font:1.1vw/1.05 var(--mono)}
+.bio p{margin:0}
+.bio strong{font-weight:700}
+@media(max-width:700px){
+  .about{padding:24px 16px 0}
+  .about h2{font-size:clamp(34px,11vw,48px)}
+  .pile{position:static;height:auto;transform:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:18px}
+  .pile img{position:static;width:100%;height:auto;aspect-ratio:3.5/4.5;border-radius:10px}
+  .pile img:nth-child(3n+2){transform:translateY(24px)}
+  .role{font-size:clamp(28px,9vw,40px);margin-top:56px}
+  .bio{max-width:none;margin-top:48px;font-size:15px;line-height:1.2}
+}
+@media (prefers-reduced-motion:reduce){.pile{transition:none;--p:1!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#inicio">macapaca</a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#proyectos">Proyectos</a><a href="#lab">Lab</a><a href="#sobre-mi">Sobre mi</a>
+  </nav>
+</header>
+
+<main>
+  <section class="view" id="v-inicio">
+    <div class="hero"><div>
+      <h1>macapaca<span>Graphic design</span></h1>
+    </div></div>
+  </section>
+
+  <section class="view" id="v-proyectos"><ul class="list" id="list"></ul></section>
+
+  <section class="view" id="v-proyecto"><div class="proj" id="proj"></div></section>
+
+  <section class="view" id="v-lab">
+    <div class="lab" id="lab"></div>
+  </section>
+
+  <section class="view" id="v-sobre-mi">
+    <div class="about">
+      <h2>Macarena<br>Riveros<br>Villalonga</h2>
+      <div class="pile" id="pile" aria-label="Fotos de mi proceso"></div>
+      <p class="role">Estudiante de<br>diseño gráfico<span>2023/2027</span></p>
+      <div class="bio">
+        <p>¡Hola! Soy diseñadora gráfica, en proceso.</p>
+        <p>Me gusta experimentar, probar cosas diferentes, mezclar técnicas y, sobre todo, divertirme creando. Todavía estoy descubriendo mi manera de entender el diseño y encontrando poco a poco mi propio estilo. Me gusta dejarme llevar por las ideas, jugar con lo visual y salir de lo habitual, pero siempre buscando que detrás de cada diseño haya algo que contar.</p>
+        <p><strong>Contacto: <a href="mailto:MacarenaRiverosVillalonga@gmail.com">MacarenaRiverosVillalonga@gmail.com</a></strong></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">Contacta en <a href="mailto:MacarenaRiverosVillalonga@gmail.com">MacarenaRiverosVillalonga@gmail.com</a></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button class="x" data-a="x" aria-label="Cerrar">Cerrar ✕</button>
+  <button class="l" data-a="-1" aria-label="Anterior">←</button>
+  <img id="lbi" alt="">
+  <button class="r" data-a="1" aria-label="Siguiente">→</button>
+  <span class="n" id="lbn"></span>
+</div>
+
+<script>
+{
+const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const P=(n,ids)=>ids.map(i=>`img/p${n}-${String(i).padStart(2,'0')}.webp`);
+const V=(id)=>({vimeo:id,thumb:`img/vimeo-${id}.jpg`});
+
+const projects=[
+ {id:'ploop',t:'PLOOP',k:'Dirección de arte evento',y:'2026',
+  d:['Propuesta de dirección de arte para Ploop, el festival de diseño de la EASD.','Bajo la temática de internet como espacio de experimentación, la propuesta recupera la espontaneidad de las primeras experiencias creativas en el entorno digital.'],
+  c:'Proyecto desarrollado en colaboración con María Santana, Carla Basanta y Andrea Rivero.',img:P(3,[6,1,3,4,5,2])},
+ {id:'1936',t:'1936',k:'Re-diseño de cartel',y:'2024',
+  d:['Rediseño de la cartelería de 1936, obra de teatro sobre la Guerra Civil española, dirigida por Andrés Lima.','A través de la metáfora visual, se representa cómo la identidad del país estaba a la sombra de la guerra.'],
+  img:P(4,[2,1,3])},
+ {id:'la-estela',t:'La estela de lo que fuimos',k:'Fanzine',y:'2025',
+  d:['Fanzine experimental que explora el valor de lo efímero y su capacidad para influir en nuestra forma de ser, sentir y transformarnos. A través de diferentes perspectivas, el proyecto reflexiona sobre cómo las experiencias pasajeras dejan huella y forman parte de nuestra evolución.'],
+  c:'Proyecto conceptualizado con María. En esta selección se muestran los pliegos diseñados por mí, utilizando técnicas manuales y digitales.',img:P(5,R(1,11))},
+ {id:'vardag',t:'VARDAG',k:'Dirección de arte exposición',y:'2026',
+  d:['Dirección de arte para una exposición dedicada a los muebles icónicos y los catálogos de IKEA.'],
+  c:'Proyecto desarrollado en colaboración con Anna y Lionel durante mi estancia en la Academia de Bellas Artes de Bolonia.',img:P(6,[10,1,2,3,7,8,9,4,5,6])},
+ {id:'museo-elder',t:'Museo Elder',k:'Diseño web',y:'2026',
+  d:['Rediseño de la página web del Museo Elder de la Ciencia y la Tecnología, con el objetivo de ofrecer una imagen más actual, moderna y profesional. Se reorganizó la arquitectura de la información para mejorar la navegación y facilitar el acceso a los contenidos.'],
+  c:'Proyecto diseñado y programado por mí.',img:[V('1245776406'),V('1245776405'),V('1245776404')]},
+ {id:'la-sala-de-espera',t:'La sala de espera',k:'Campaña publicitaria',y:'2025',
+  d:['Campaña publicitaria para Espacio Vida, una asociación que acompaña a mujeres durante el embarazo y el posparto.','La campaña busca transmitir la importancia de contar con una red de apoyo durante esta etapa, conectando con el público desde una perspectiva emocional y cercana. Debido a los recursos disponibles de la asociación, la propuesta se materializó en un spot audiovisual y un pequeño plan de comunicación para redes sociales.'],
+  c:'Desarrollado por GOFIOESTUDIO, formado junto a María Santana, Carlos Pérez, Álvaro Mendieta y Matilde.',img:P(8,[1,2,3,4,5])},
+ {id:'vemar',t:'VEMAR',k:'Re-branding',y:'2024',
+  d:['Se trata de una nueva imagen para Vemar, una empresa de ingeniería y arquitectura. La propuesta busca darle un aire más moderno y fresco, sin perder su formalidad, fiabilidad ni el reconocimiento de su identidad actual. Para ello, se utiliza el cemento como valor de la marca, ya que transmite estos mismos valores.'],
+  img:P(9,[3,1,2,6,7,8,4,5])},
+ {id:'el-manual-de-la-sangria',t:'El manual de la sangría',k:'Manual de ortotipografía',y:'2024',
+  d:['La ortotipografía reúne las normas y convenciones que regulan el uso correcto de los signos y recursos tipográficos en un texto. Este manual recoge algunas de las más importantes y las explica mediante una metáfora basada en el mundo del vino.'],
+  c:'Trabajo en conjunto con Emilia Espinazo Monzón.',img:P(10,[45,44,...R(1,43).reverse()])},
+ {id:'mujercitas',t:'Mujercitas',k:'Títulos de crédito',y:'2025',
+  d:['Diseño de títulos de crédito para Mujercitas (2019), dirigida por Greta Gerwig. La propuesta utiliza la casa como metáfora del vínculo que une a las cuatro hermanas, convirtiéndola en el hilo conductor de la secuencia.'],
+  c:'Proyecto desarrollado con María, inspirado en la obra de Saul Bass.',img:[V('1235823508'),...P(11,[1,2])]},
+ {id:'el-proceso-creativo',t:'El proceso creativo',k:'Infografía',y:'2024',
+  d:['Infografía que explica la metodología de trabajo a través de una comparación con los pasos que siguen unas brujas para realizar un aquelarre y sus brujerías.'],
+  img:P(12,[1])}
+];
+
+const lab=[
+ {c:'vin',v:'vinilo',l:'Favourite Worst Nightmare'},
+ {c:'ces',v:'cestlavie',l:'C’est la vie'},
+ {c:'plo',v:'ploop',l:'PLOOP',go:'ploop'},
+ {c:'esf',v:'esferas',l:'3D'},
+ {c:'let',v:'letras3d',l:'3D'},
+ {c:'jub',s:P(13,[3,1,2]),l:'Jube Line'},
+ {c:'mar',v:'marco',l:'Quémame · La estela de lo que fuimos',go:'la-estela'}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const embedOK = window.self===window.top; // en tu propio dominio: reproductor de Vimeo dentro de la página
+
+/* índice */
+$('list').innerHTML=projects.map(p=>`<li><a href="#${p.id}"><b>${esc(p.t)}</b><small>${esc(p.k)}</small></a></li>`).join('');
+
+/* lab */
+$('lab').innerHTML=lab.map(x=>{
+  const inner=x.v?`<video src="video/${x.v}.mp4" poster="video/${x.v}.jpg" autoplay muted loop playsinline aria-label="${esc(x.l)}"></video>`
+    :`<div class="slides">${x.s.map((s,i)=>`<img src="${s}" alt="${esc(x.l)}" class="${i?'':'on'}">`).join('')}</div>`;
+  const tag=x.go?'a':'figure';
+  return `<${tag} class="t ${x.c}" ${x.go?`href="#${x.go}"`:''} style="margin:0">${inner}<figcaption>${esc(x.l)}</figcaption></${tag}>`;
+}).join('')+`<h2 class="wel">WELCOME TO<br>MY <em>MIND</em></h2>`;
+const rm=matchMedia('(prefers-reduced-motion:reduce)');
+if(!rm.matches) setInterval(()=>document.querySelectorAll('.slides').forEach(s=>{
+  const im=[...s.children],i=im.findIndex(x=>x.classList.contains('on'));im[i].classList.remove('on');im[(i+1)%im.length].classList.add('on')}),1400);
+if(rm.matches) document.querySelectorAll('.lab video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+
+/* fotos sobre mí */
+/* posiciones del original (unidades de Readymag; 1 = 0.0944vw), respecto a la parte de arriba del nombre */
+const pile=[[391,-210],[538,-205],[92,-203],[685,-113],[833,-112],[239,-112],[391,-19],[540,-18],[92,-303],[243,-212],[540,-124]];
+$('pile').innerHTML=pile.map(([x,y],i)=>`<img src="img/p14-${String(i+1).padStart(2,'0')}.webp" alt="Foto de Macarena trabajando ${i+1}" style="left:${(x*.0944).toFixed(2)}vw;top:${(y*.0944).toFixed(2)}vw">`).join('');
+const pileEl=$('pile');
+function fall(){pileEl.style.setProperty('--p',Math.min(1,scrollY/94).toFixed(3))}
+addEventListener('scroll',fall,{passive:true});
+
+/* proyecto */
+let cur=[];
+function showProject(p){
+  const i=projects.indexOf(p),prev=projects[(i+projects.length-1)%projects.length],next=projects[(i+1)%projects.length];
+  cur=p.img.filter(x=>typeof x==='string');
+  $('proj').innerHTML=`<div class="info"><h2>${esc(p.t)}</h2><div class="kind">${esc(p.k)}, ${esc(p.y)}</div>
+    ${p.d.map(t=>`<p>${esc(t)}</p>`).join('')}${p.c?`<p class="credit">${esc(p.c)}</p>`:''}
+    <div class="pn"><button data-go="${prev.id}">← ${esc(prev.t)}</button><button data-go="${next.id}">${esc(next.t)} →</button></div></div>
+    <div class="gal">${p.img.map(x=>typeof x==='string'
+      ?`<figure data-i="${cur.indexOf(x)}"><img src="${x}" alt="${esc(p.t)}" loading="lazy"></figure>`
+      :`<a class="vm" href="https://vimeo.com/${x.vimeo}" target="_blank" rel="noopener" data-vimeo="${x.vimeo}"><img src="${x.thumb}" alt="Vídeo de ${esc(p.t)}" loading="lazy"><span>▶ Ver vídeo</span></a>`).join('')}</div>`;
+}
+$('proj').addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');if(b){location.hash=b.dataset.go;return}
+  const v=e.target.closest('[data-vimeo]');
+  if(v&&embedOK){e.preventDefault();v.outerHTML=`<div class="vm"><iframe src="https://player.vimeo.com/video/${v.dataset.vimeo}?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Vídeo"></iframe></div>`;return}
+  const f=e.target.closest('figure[data-i]');if(f)openLb(+f.dataset.i);
+});
+
+/* lightbox */
+let li=0;
+function openLb(i){li=(i+cur.length)%cur.length;$('lbi').src=cur[li];$('lbn').textContent=`${li+1} / ${cur.length}`;$('lb').classList.add('on');$('lb').querySelector('.x').focus()}
+function closeLb(){$('lb').classList.remove('on')}
+$('lb').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='x'||e.target===$('lb'))closeLb();else if(a)openLb(li+ +a)});
+addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;
+  if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')openLb(li+1);if(e.key==='ArrowLeft')openLb(li-1)});
+
+/* rutas */
+function route(){
+  const h=location.hash.slice(1)||'inicio';
+  const p=projects.find(x=>x.id===h);
+  const view=p?'proyecto':(['inicio','proyectos','lab','sobre-mi'].includes(h)?h:'inicio');
+  if(p)showProject(p);
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+  document.querySelectorAll('.nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(p?'proyectos':view);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.body.classList.toggle('dark',view==='lab');
+  closeLb();scrollTo(0,0);fall();
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
